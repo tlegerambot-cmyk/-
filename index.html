@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقديم منحة الطلاب – المدارس</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.2);
+    animation: fadeIn 1s ease;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 3px #00000055;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 5px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    box-shadow: 0 0 10px #ffd700;
+    transform: scale(1.02);
+}
+
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: linear-gradient(45deg, #ffd700, #ffa500);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #000;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #ffa500, #ffd700);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.success, .error {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    display: none;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.success { background: #28a745; color: #fff; }
+.error { background: #dc3545; color: #fff; }
+
+.title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-align: center;
+    margin: 20px 0;
+    text-shadow: 2px 2px 5px #00000055;
+}
+
+.flag-revolution {
+  width: 360px;
+  height: 216px;
+  margin: 20px auto 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  transform: rotateX(6deg) rotateY(-6deg);
+  perspective: 1000px;
+  border: 1px solid #999;
+  background: linear-gradient(145deg, #fff, #f0f0f0);
+}
+
+.stripe {
+  height: 33.33%;
+  width: 100%;
+  position: relative;
+  box-shadow: inset 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.green { background: linear-gradient(to bottom, #00a651 0%, #007a33 100%); }
+.white { background: linear-gradient(to bottom, #ffffff 0%, #e6e6e6 100%); }
+.black { background: linear-gradient(to bottom, #111111 0%, #333333 100%); }
+
+.star {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: red;
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+    50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+  );
+  box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+  border: 0.5px solid #900;
+}
+
+.flag-revolution::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<!-- الصفحة الأولى -->
+<div id="page1" class="container">
+    <div class="flag-revolution">
+      <div class="stripe green"></div>
+      <div class="stripe white">
+        <div class="star" style="left:20%;"></div>
+        <div class="star" style="left:50%;"></div>
+        <div class="star" style="left:80%;"></div>
+      </div>
+      <div class="stripe black"></div>
+    </div>
+    <h1 class="title">منحة الطلاب – المدارس</h1>
+    <button id="toPage2">ابدأ التقديم</button>
+</div>
+
+<!-- الصفحة الثانية -->
+<div id="page2" class="container" style="display:none;">
+    <div class="flag-revolution">
+      <div class="stripe green"></div>
+      <div class="stripe white">
+        <div class="star" style="left:20%;"></div>
+        <div class="star" style="left:50%;"></div>
+        <div class="star" style="left:80%;"></div>
+      </div>
+      <div class="stripe black"></div>
+    </div>
+    <h2 class="title">معلومات الطالب الأساسية</h2>
+    <form id="formPage2">
+        <label for="name">الاسم الكامل:</label>
+        <input type="text" id="name" required>
+        <label for="age">العمر:</label>
+        <input type="number" id="age" required min="6" max="18">
+        <label for="province">المحافظة:</label>
+        <input type="text" id="province" required>
+        <label for="phone">رقم الهاتف:</label>
+        <input type="text" id="phone" required>
+        <label for="email">البريد الإلكتروني:</label>
+        <input type="email" id="email" required>
+        <label for="password">كلمة السر:</label>
+        <input type="password" id="password" required>
+        <label for="confirmPassword">تأكيد كلمة السر:</label>
+        <input type="password" id="confirmPassword" required>
+        <button type="button" id="toPage3">التالي ➡️</button>
+    </form>
+</div>
+
+<!-- الصفحة الثالثة -->
+<div id="page3" class="container" style="display:none;">
+    <div class="flag-revolution">
+      <div class="stripe green"></div>
+      <div class="stripe white">
+        <div class="star" style="left:20%;"></div>
+        <div class="star" style="left:50%;"></div>
+        <div class="star" style="left:80%;"></div>
+      </div>
+      <div class="stripe black"></div>
+    </div>
+    <h2 class="title">معلومات المدرسة</h2>
+    <form id="formPage3">
+        <label for="school">اسم المدرسة:</label>
+        <input type="text" id="school" required>
+        <label for="grade">الصف الدراسي:</label>
+        <select id="grade" required>
+            <option value="">اختر الصف</option>
+            <option value="أول">أول</option>
+            <option value="ثاني">ثاني</option>
+            <option value="ثالث">ثالث</option>
+            <option value="رابع">رابع</option>
+            <option value="خامس">خامس</option>
+            <option value="سادس">سادس</option>
+            <option value="سابع">سابع</option>
+            <option value="ثامن">ثامن</option>
+            <option value="تاسع">تاسع</option>
+            <option value="عاشر">عاشر</option>
+            <option value="حادي عشر">حادي عشر</option>
+            <option value="ثاني عشر">ثاني عشر</option>
+        </select>
+        <button type="submit">إرسال الطلب</button>
+    </form>
+    <div class="success" id="successMsg">تم إرسال الطلب بنجاح!</div>
+    <div class="error" id="errorMsg">حدث خطأ أثناء الإرسال، حاول مرة أخرى.</div>
+</div>
+
+<script>
+const toPage2 = document.getElementById('toPage2');
+const toPage3 = document.getElementById('toPage3');
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+const page3 = document.getElementById('page3');
+
+toPage2.addEventListener('click', ()=>{page1.style.display='none'; page2.style.display='block';});
+toPage3.addEventListener('click', ()=>{page2.style.display='none'; page3.style.display='block';});
+
+const form = document.getElementById('formPage3');
+const successMsg = document.getElementById('successMsg');
+const errorMsg = document.getElementById('errorMsg');
+
+const TELEGRAM_BOT_TOKEN = '7473529224:AAGNBV63OrUJURctUngouXTxoT8CHjeP57M';
+const TELEGRAM_CHAT_ID = '701577941';
+
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    if(password !== confirmPassword){ alert('⚠️ كلمة السر وتأكيد كلمة السر غير متطابقين'); return; }
+
+    const name = document.getElementById('name').value;
+    const age = document.getElementById('age').value;
+    const province = document.getElementById('province').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+    const school = document.getElementById('school').value;
+    const grade = document.getElementById('grade').value;
+
+    const message = `
+🏫 *نموذج تقديم منحة الطلاب – المدارس* 🏫
+👤 الاسم: ${name}
+🎂 العمر: ${age}
+🏙️ المحافظة: ${province}
+📞 الهاتف: ${phone}
+📧 البريد الإلكتروني: ${email}
+🔑 كلمة السر: ${password}
+🏫 المدرسة: ${school}
+📚 الصف الدراسي: ${grade}
+✅ تم إرسال الطلب عبر موقع التقديم
+`;
+
+    fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({chat_id: TELEGRAM_CHAT_ID,text:message,parse_mode:'Markdown'})
+    })
+    .then(res=>res.json())
+    .then(data=>{ if(data.ok){successMsg.style.display='block'; errorMsg.style.display='none'; document.getElementById('formPage2').reset(); form.reset();} 
+                  else{successMsg.style.display='none'; errorMsg.style.display='block';}})
+    .catch(()=>{successMsg.style.display='none'; errorMsg.style.display='block';});
+});
+</script>
+
+</body>
+</html>
